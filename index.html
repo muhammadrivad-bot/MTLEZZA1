@@ -339,7 +339,8 @@ input::placeholder { color: var(--muted-2); }
   margin-bottom: 16px;
   align-items: start;
 }
-.side-col { display: grid; gap: 16px; }
+.side-col { display: grid; gap: 16px; min-width: 0; }
+.table-card { min-width: 0; }
 
 .card-head {
   display: flex;
@@ -615,7 +616,7 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .main-grid { grid-template-columns: 1fr; }
+  .main-grid { grid-template-columns: minmax(0, 1fr); }
   .side-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sku-grid { grid-template-columns: 1fr; }
 }
@@ -736,10 +737,12 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
         <label class="field">
           <span class="field-label">Urutkan</span>
           <select id="sortSelect">
-            <option value="nov:desc">Omzet Nov · terbesar</option>
-            <option value="nov:asc">Omzet Nov · terkecil</option>
-            <option value="ach:desc">Pencapaian · tertinggi</option>
-            <option value="ach:asc">Pencapaian · terendah</option>
+            <option value="nov:desc">Omzet Nov 2026 · terbesar</option>
+            <option value="nov:asc">Omzet Nov 2026 · terkecil</option>
+            <option value="lm:desc">Omzet Okt 2026 · terbesar</option>
+            <option value="lm:asc">Omzet Okt 2026 · terkecil</option>
+            <option value="vslm:desc">% vs LM · tertinggi</option>
+            <option value="vslm:asc">% vs LM · terendah</option>
             <option value="l3m:desc">Average L3M · terbesar</option>
             <option value="l3m:asc">Average L3M · terkecil</option>
             <option value="avg2026:desc">Average 2026 · terbesar</option>
@@ -749,6 +752,10 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
             <option value="claim:asc">Claim masuk · terkecil</option>
             <option value="sisa:desc">Sisa budget · terbesar</option>
             <option value="sisa:asc">Sisa budget · terkecil</option>
+            <option value="ly:desc">Omzet Nov 2025 · terbesar</option>
+            <option value="ly:asc">Omzet Nov 2025 · terkecil</option>
+            <option value="yoy:desc">YoY · tertinggi</option>
+            <option value="yoy:asc">YoY · terendah</option>
             <option value="group:asc">Nama group · A–Z</option>
             <option value="group:desc">Nama group · Z–A</option>
           </select>
@@ -763,12 +770,12 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
         <div class="card-head">
           <div>
             <h2>Peringkat Customer Group</h2>
-            <p>Klik baris untuk melihat account &amp; promo. Claim &amp; sisa budget dari sheet “Budget”.</p>
+            <p>Current = Nov 2026, Last Month = Okt 2026, Last Year = Nov 2025. Klik baris untuk detail account &amp; promo.</p>
           </div>
           <div class="legend">
-            <span><i class="dot dot-good"></i> ≥ 100%</span>
-            <span><i class="dot dot-warn"></i> 80–99%</span>
-            <span><i class="dot dot-bad"></i> &lt; 80%</span>
+            <span><i class="dot dot-good"></i> ≥ 0%</span>
+            <span><i class="dot dot-warn"></i> −10% s.d. 0%</span>
+            <span><i class="dot dot-bad"></i> &lt; −10%</span>
           </div>
         </div>
         <div class="table-wrap">
@@ -777,17 +784,20 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
               <tr>
                 <th class="col-group"><button class="sort-btn" data-sort="group">Customer Group</button></th>
                 <th>Region</th>
+                <th class="num"><button class="sort-btn" data-sort="nov">Omzet Nov 2026</button></th>
+                <th class="num"><button class="sort-btn" data-sort="lm">Omzet Okt 2026</button></th>
+                <th class="num"><button class="sort-btn" data-sort="vslm">% vs LM</button></th>
                 <th class="num"><button class="sort-btn" data-sort="avg2026">Average 2026</button></th>
                 <th class="num"><button class="sort-btn" data-sort="l3m">Average L3M</button></th>
-                <th class="num"><button class="sort-btn" data-sort="nov">Omzet Nov</button></th>
-                <th class="num"><button class="sort-btn" data-sort="ach">% vs L3M</button></th>
+                <th class="num"><button class="sort-btn" data-sort="ly">Omzet Nov 2025</button></th>
+                <th class="num"><button class="sort-btn" data-sort="yoy">YoY</button></th>
                 <th class="num"><button class="sort-btn" data-sort="claim">Claim Masuk</button></th>
                 <th class="num"><button class="sort-btn" data-sort="sisa">Sisa Budget</button></th>
                 <th class="num"><button class="sort-btn" data-sort="promos">Promo</button></th>
               </tr>
             </thead>
             <tbody id="groupTableBody">
-              <tr><td colspan="9" class="empty-state">Memuat data…</td></tr>
+              <tr><td colspan="12" class="empty-state">Memuat data…</td></tr>
             </tbody>
           </table>
         </div>
@@ -898,7 +908,7 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
     </div>
 
     <footer class="footer">
-      <span>Sumber: Google Sheets · “Monitoring MT”, “Promo”, “By SKU”, &amp; “Budget” · live update tiap 30 detik.</span>
+      <span>Sumber: Google Sheets · “Monitoring MT”, “Promo”, “By SKU”, “Budget”, “Data 2025”, &amp; “Sheet2” (omzet bulanan 2026) · live update tiap 30 detik.</span>
       <span id="fetchedAt">—</span>
     </footer>
   </div>
@@ -1016,11 +1026,17 @@ function aggregateGroups(data, region) {
 
   return Array.from(map.values()).map((group) => {
     const ach = achievement(group.nov, group.l3m);
+    const lm = (data.last_month && data.last_month[normalizeKey(group.group)]) || null;
+    const ly = (data.last_year && data.last_year[normalizeKey(group.group)]) || null;
     return {
       ...group,
       regions: Array.from(group.regions),
       promos: promosByGroup.get(group.group) || [],
       budget: (data.budgets && data.budgets[normalizeKey(group.group)]) || null,
+      lm,
+      ly,
+      vslm: changeValue(group.nov, lm?.omzet),
+      yoy: changeValue(group.nov, ly?.nov),
       ach,
       status: statusOf(ach),
     };
@@ -1037,8 +1053,10 @@ function totalsOf(groups) {
       promos: acc.promos + group.promos.length,
       claim: acc.claim + (group.budget?.claim || 0),
       sisa: acc.sisa + (group.budget?.sisa || 0),
+      lm: acc.lm + (group.lm?.omzet || 0),
+      ly: acc.ly + (group.ly?.nov || 0),
     }),
-    { avg2026: 0, l3m: 0, nov: 0, count: 0, promos: 0, claim: 0, sisa: 0 }
+    { avg2026: 0, l3m: 0, nov: 0, count: 0, promos: 0, claim: 0, sisa: 0, lm: 0, ly: 0 }
   );
 }
 
@@ -1064,6 +1082,10 @@ function currentGroups() {
     if (key === "promos") return group.promos.length;
     if (key === "claim") return group.budget ? group.budget.claim : 0;
     if (key === "sisa") return group.budget ? group.budget.sisa : 0;
+    if (key === "lm") return group.lm ? group.lm.omzet : 0;
+    if (key === "vslm") return group.vslm === null ? -Infinity : group.vslm;
+    if (key === "ly") return group.ly ? group.ly.nov : 0;
+    if (key === "yoy") return group.yoy === null ? -Infinity : group.yoy;
     if (key === "group") return group.group.toLowerCase();
     return group[key] ?? 0;
   };
@@ -1103,7 +1125,23 @@ function renderFilterMeta(groups) {
     <span><b>${state.data.promos.length}</b> promo terpetakan</span>
     <span><b>${money(totals.claim)}</b> claim masuk</span>
     <span><b>${money(totals.sisa)}</b> sisa budget</span>
+    <span><b>${money(totals.lm)}</b> Okt 2026</span>
+    <span><b>${changeText(changeValue(totals.nov, totals.lm))}</b> vs LM</span>
+    <span><b>${money(totals.ly)}</b> Nov 2025</span>
+    <span><b>${changeText(changeValue(totals.nov, totals.ly))}</b> YoY</span>
     <span>Filter: <b>${state.region === "ALL" ? "Semua Region" : esc(state.region)}</b></span>`;
+}
+
+function changeValue(current, base) {
+  return base && base > 0 ? (current - base) / base * 100 : null;
+}
+function changeText(value) {
+  return value === null ? "—" : `${value >= 0 ? "+" : ""}${value.toFixed(1)}%`;
+}
+function changeCell(value) {
+  if (value === null) return '<span class="budget-none">—</span>';
+  const status = value >= 0 ? "good" : value >= -10 ? "warn" : "bad";
+  return `<span class="badge ${status}">${changeText(value)}</span>`;
 }
 
 function budgetCell(value) {
@@ -1116,14 +1154,18 @@ function detailRow(group) {
     .slice()
     .sort((a, b) => b.nov - a.nov)
     .map((c) => {
-      const ach = achievement(c.nov, c.l3m);
+      const codeKey = normalizeKey(c.code);
+      const lm = (state.data.last_month_codes && state.data.last_month_codes[codeKey]) ?? null;
+      const avg2025 = (state.data.last_year_avg && state.data.last_year_avg[codeKey]) ?? null;
       return `<tr>
         <td>${esc(c.customer)}</td>
         <td>${esc(c.region)}</td>
-        <td class="num">${money(c.avg2026)}</td>
-        <td class="num">${money(c.l3m)}</td>
         <td class="num">${money(c.nov)}</td>
-        <td class="num">${percentText(ach)}</td>
+        <td class="num">${lm === null ? '<span class="budget-none">—</span>' : money(lm)}</td>
+        <td class="num">${money(c.avg2026)}</td>
+        <td class="num">${avg2025 === null ? '<span class="budget-none">—</span>' : money(avg2025)}</td>
+        <td class="num">${money(c.l3m)}</td>
+        <td class="num">${changeCell(changeValue(c.nov, lm))}</td>
       </tr>`;
     })
     .join("");
@@ -1144,7 +1186,7 @@ function detailRow(group) {
 
   const view = state.detailViews[group.group] || "customer";
 
-  return `<tr class="detail-row" data-group="${esc(group.group)}"><td colspan="9">
+  return `<tr class="detail-row" data-group="${esc(group.group)}"><td colspan="12">
     <div class="detail-panel">
       <div class="detail-tabs">
         <button class="detail-tab ${view === "customer" ? "active" : ""}" data-view="customer" type="button">Customer / Account (${group.customers.length})</button>
@@ -1152,7 +1194,7 @@ function detailRow(group) {
       </div>
       <div class="detail-view ${view === "customer" ? "" : "hidden"}" data-view="customer">
         <table class="detail-table">
-          <thead><tr><th>Customer Name</th><th>Region</th><th class="num">Avg 2026</th><th class="num">Avg L3M</th><th class="num">Omzet Nov</th><th class="num">%</th></tr></thead>
+          <thead><tr><th>Customer Name</th><th>Region</th><th class="num">Omzet Nov 2026</th><th class="num">Omzet Okt 2026</th><th class="num">Avg 2026</th><th class="num">Avg 2025</th><th class="num">Avg L3M</th><th class="num">% vs LM</th></tr></thead>
           <tbody>${customers}</tbody>
         </table>
         ${multiRegionNote}
@@ -1167,7 +1209,7 @@ function detailRow(group) {
 function renderTable(groups) {
   const body = $("groupTableBody");
   if (!groups.length) {
-    body.innerHTML = '<tr><td colspan="9" class="empty-state">Tidak ada Customer Group yang sesuai filter.</td></tr>';
+    body.innerHTML = '<tr><td colspan="12" class="empty-state">Tidak ada Customer Group yang sesuai filter.</td></tr>';
     updateSortButtons();
     return;
   }
@@ -1187,10 +1229,13 @@ function renderTable(groups) {
           </div>
         </td>
         <td><span class="region-pill ${group.regions.length > 1 ? "multi" : ""}">${esc(regionLabel)}</span></td>
+        <td class="num">${money(group.nov)}</td>
+        <td class="num">${group.lm ? money(group.lm.omzet) : '<span class="budget-none">—</span>'}</td>
+        <td class="num">${changeCell(group.vslm)}</td>
         <td class="num">${money(group.avg2026)}</td>
         <td class="num">${money(group.l3m)}</td>
-        <td class="num">${money(group.nov)}</td>
-        <td class="num"><span class="badge ${group.status}">${percentText(group.ach)}</span></td>
+        <td class="num">${group.ly ? money(group.ly.nov) : '<span class="budget-none">—</span>'}</td>
+        <td class="num">${changeCell(group.yoy)}</td>
         <td class="num">${budgetCell(group.budget?.claim)}</td>
         <td class="num">${budgetCell(group.budget?.sisa)}</td>
         <td class="num"><span class="promo-count ${group.promos.length ? "" : "zero"}"><b>${group.promos.length}</b> promo</span></td>
@@ -1616,7 +1661,110 @@ async function cachedGViz(key, sheet, range, ttl) {
   return table;
 }
 
-function buildPayload(mt, promo, date, budget) {
+function buildMonthValues(table, month, field, sheetLabel) {
+  const headerRow = table.rows && table.rows[0] && table.rows[0].c ? table.rows[0].c : [];
+  const header = headerRow.map((cell) => String(cellValue(cell)).trim());
+  const find = (name) => header.findIndex((value) => normalizeText(value) === normalizeText(name));
+  const iCode = find("Customer Code");
+  const iGroup = find("Customer Group");
+  const iName = find("Customer Name");
+  const iMonth = header.findIndex((value) => value === String(month));
+  if ([iCode, iGroup, iName, iMonth].some((index) => index < 0)) {
+    throw new Error(`Header sheet ${sheetLabel} berubah, cek kembali kolomnya`);
+  }
+
+  const values = {};
+  table.rows.slice(1).forEach((row) => {
+    const c = row.c || [];
+    const code = String(cellValue(c[iCode])).trim();
+    const group = String(cellValue(c[iGroup])).trim();
+    if (!code || !group) return;
+    const key = normalizeText(group);
+    if (key === "grandtotal" || key === "total" || key === "internal") return;
+    if (!values[key]) values[key] = { account: group, [field]: 0 };
+    values[key][field] += parseNum(cellValue(c[iMonth]));
+  });
+  return values;
+}
+
+function buildMonthCodes(table, month, sheetLabel) {
+  const headerRow = table.rows && table.rows[0] && table.rows[0].c ? table.rows[0].c : [];
+  const header = headerRow.map((cell) => String(cellValue(cell)).trim());
+  const find = (name) => header.findIndex((value) => normalizeText(value) === normalizeText(name));
+  const iCode = find("Customer Code");
+  const iGroup = find("Customer Group");
+  const iMonth = header.findIndex((value) => value === String(month));
+  if ([iCode, iGroup, iMonth].some((index) => index < 0)) {
+    throw new Error(`Header sheet ${sheetLabel} berubah, cek kembali kolomnya`);
+  }
+
+  const codes = {};
+  table.rows.slice(1).forEach((row) => {
+    const c = row.c || [];
+    const code = String(cellValue(c[iCode])).trim();
+    const group = String(cellValue(c[iGroup])).trim();
+    if (!code || !group) return;
+    const groupKey = normalizeText(group);
+    if (groupKey === "grandtotal" || groupKey === "total" || groupKey === "internal") return;
+    const key = normalizeKey(code);
+    codes[key] = (codes[key] || 0) + parseNum(cellValue(c[iMonth]));
+  });
+  return codes;
+}
+
+function buildLastYearAverage(table) {
+  const headerRow = table.rows && table.rows[0] && table.rows[0].c ? table.rows[0].c : [];
+  const header = headerRow.map((cell) => String(cellValue(cell)).trim());
+  const find = (name) => header.findIndex((value) => normalizeText(value) === normalizeText(name));
+  const iCode = find("Customer Code");
+  const iGroup = find("Customer Group");
+  const monthIndexes = {};
+  header.forEach((value, index) => {
+    if (/^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= 10) {
+      monthIndexes[Number(value)] = index;
+    }
+  });
+  if ([iCode, iGroup].some((index) => index < 0) || !Object.keys(monthIndexes).length) {
+    throw new Error("Header sheet Data 2025 berubah, cek kembali kolomnya");
+  }
+
+  const totals = {};
+  table.rows.slice(1).forEach((row) => {
+    const c = row.c || [];
+    const code = String(cellValue(c[iCode])).trim();
+    const group = String(cellValue(c[iGroup])).trim();
+    if (!code || !group) return;
+    const groupKey = normalizeText(group);
+    if (groupKey === "grandtotal" || groupKey === "total" || groupKey === "internal") return;
+    const key = normalizeKey(code);
+    totals[key] = totals[key] || 0;
+    Object.values(monthIndexes).forEach((index) => {
+      totals[key] += parseNum(cellValue(c[index]));
+    });
+  });
+
+  const averages = {};
+  Object.keys(totals).forEach((key) => {
+    averages[key] = Math.round((totals[key] / 10) * 100) / 100;
+  });
+  return averages;
+}
+
+function buildLastMonth(table) {
+  return {
+    groups: buildMonthValues(table, 10, "omzet", "Sheet2"),
+    codes: buildMonthCodes(table, 10, "Sheet2"),
+  };
+}
+
+function buildLastYear(table) {
+  return {
+    groups: buildMonthValues(table, 11, "nov", "Data 2025"),
+    avgCodes: buildLastYearAverage(table),
+  };
+}
+
+function buildPayload(mt, promo, date, budget, lastMonth, lastYear) {
   const labels = mt.cols.map((col) => String(col.label || "").trim().toLowerCase());
   const at = (name) => labels.indexOf(name.toLowerCase());
   const iCode = at("Customer Code");
@@ -1738,6 +1886,9 @@ function buildPayload(mt, promo, date, budget) {
     return a.localeCompare(b);
   });
 
+  const lastMonthMaps = buildLastMonth(lastMonth);
+  const lastYearMaps = buildLastYear(lastYear);
+
   return {
     ok: true,
     fetched_at: new Date().toISOString(),
@@ -1747,6 +1898,10 @@ function buildPayload(mt, promo, date, budget) {
     promos,
     unmatched_promos: unmatched,
     budgets,
+    last_month: lastMonthMaps.groups,
+    last_month_codes: lastMonthMaps.codes,
+    last_year: lastYearMaps.groups,
+    last_year_avg: lastYearMaps.avgCodes,
     meta: {
       row_count: rows.length,
       promo_count: promos.length + unmatched.length,
@@ -1825,7 +1980,9 @@ async function loadData(force = false) {
     const promo = await cachedGViz("promo", "Promo", "A1:C", 5 * 60 * 1000);
     const date = await cachedGViz("date", "Monitoring MT", "B1:C1", 60 * 60 * 1000);
     const budget = await cachedGViz("budget", "Budget", "B:AD", 5 * 60 * 1000);
-    const payload = buildPayload(mt, promo, date, budget);
+    const lastMonth = await cachedGViz("lm", "Sheet2", "B2:O", 5 * 60 * 1000);
+    const lastYear = await cachedGViz("ly", "Data 2025", "A:O", 5 * 60 * 1000);
+    const payload = buildPayload(mt, promo, date, budget, lastMonth, lastYear);
 
     state.data = payload;
     if (force) state.expanded.clear();
@@ -1850,7 +2007,7 @@ async function loadData(force = false) {
       "error"
     );
     if (!state.data) {
-      $("groupTableBody").innerHTML = '<tr><td colspan="9" class="empty-state">Data belum tersedia.</td></tr>';
+      $("groupTableBody").innerHTML = '<tr><td colspan="12" class="empty-state">Data belum tersedia.</td></tr>';
     }
   } finally {
     state.loading = false;
