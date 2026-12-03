@@ -670,7 +670,7 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
     <section class="kpi-grid" aria-label="Ringkasan performa">
       <article class="card kpi kpi-highlight">
         <div class="kpi-top">
-          <span class="kpi-label">Omzet November 2026</span>
+          <span class="kpi-label">Omzet <span data-period="current-label">November 2026</span></span>
           <span class="kpi-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>
           </span>
@@ -699,7 +699,7 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
         </div>
         <div class="kpi-value" id="kpiAch">—</div>
         <div class="progress" aria-hidden="true"><div class="progress-fill" id="kpiAchBar"></div></div>
-        <div class="kpi-foot"><span id="kpiAchStatus">Omzet Nov ÷ Average L3M</span></div>
+        <div class="kpi-foot"><span id="kpiAchStatus">Omzet — ÷ Average L3M</span></div>
       </article>
 
       <article class="card kpi">
@@ -737,14 +737,16 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
         <label class="field">
           <span class="field-label">Urutkan</span>
           <select id="sortSelect">
-            <option value="nov:desc">Omzet Nov 2026 · terbesar</option>
-            <option value="nov:asc">Omzet Nov 2026 · terkecil</option>
-            <option value="lm:desc">Omzet Okt 2026 · terbesar</option>
-            <option value="lm:asc">Omzet Okt 2026 · terkecil</option>
+            <option value="nov:desc" id="sortNovDesc">Omzet Nov 2026 · terbesar</option>
+            <option value="nov:asc" id="sortNovAsc">Omzet Nov 2026 · terkecil</option>
+            <option value="lm:desc" id="sortLmDesc">Omzet Okt 2026 · terbesar</option>
+            <option value="lm:asc" id="sortLmAsc">Omzet Okt 2026 · terkecil</option>
             <option value="vslm:desc">% vs LM · tertinggi</option>
             <option value="vslm:asc">% vs LM · terendah</option>
             <option value="l3m:desc">Average L3M · terbesar</option>
             <option value="l3m:asc">Average L3M · terkecil</option>
+            <option value="ach:desc">% vs L3M · tertinggi</option>
+            <option value="ach:asc">% vs L3M · terendah</option>
             <option value="avg2026:desc">Average 2026 · terbesar</option>
             <option value="avg2026:asc">Average 2026 · terkecil</option>
             <option value="promos:desc">Jumlah promo · terbanyak</option>
@@ -752,8 +754,8 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
             <option value="claim:asc">Claim masuk · terkecil</option>
             <option value="sisa:desc">Sisa budget · terbesar</option>
             <option value="sisa:asc">Sisa budget · terkecil</option>
-            <option value="ly:desc">Omzet Nov 2025 · terbesar</option>
-            <option value="ly:asc">Omzet Nov 2025 · terkecil</option>
+            <option value="ly:desc" id="sortLyDesc">Omzet Nov 2025 · terbesar</option>
+            <option value="ly:asc" id="sortLyAsc">Omzet Nov 2025 · terkecil</option>
             <option value="yoy:desc">YoY · tertinggi</option>
             <option value="yoy:asc">YoY · terendah</option>
             <option value="group:asc">Nama group · A–Z</option>
@@ -770,7 +772,7 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
         <div class="card-head">
           <div>
             <h2>Peringkat Customer Group</h2>
-            <p>Current = Nov 2026, Last Month = Okt 2026, Last Year = Nov 2025. Klik baris untuk detail account &amp; promo.</p>
+            <p>Current = <span data-period="current-short">Nov 2026</span>, Last Month = <span data-period="last-month-short">Okt 2026</span>, Last Year = <span data-period="last-year-short">Nov 2025</span>. Klik baris untuk detail account &amp; promo.</p>
           </div>
           <div class="legend">
             <span><i class="dot dot-good"></i> ≥ 0%</span>
@@ -784,12 +786,13 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
               <tr>
                 <th class="col-group"><button class="sort-btn" data-sort="group">Customer Group</button></th>
                 <th>Region</th>
-                <th class="num"><button class="sort-btn" data-sort="nov">Omzet Nov 2026</button></th>
-                <th class="num"><button class="sort-btn" data-sort="lm">Omzet Okt 2026</button></th>
+                <th class="num"><button class="sort-btn" data-sort="nov" id="thNov">Omzet Nov 2026</button></th>
+                <th class="num"><button class="sort-btn" data-sort="lm" id="thLm">Omzet Okt 2026</button></th>
                 <th class="num"><button class="sort-btn" data-sort="vslm">% vs LM</button></th>
                 <th class="num"><button class="sort-btn" data-sort="avg2026">Average 2026</button></th>
                 <th class="num"><button class="sort-btn" data-sort="l3m">Average L3M</button></th>
-                <th class="num"><button class="sort-btn" data-sort="ly">Omzet Nov 2025</button></th>
+                <th class="num"><button class="sort-btn" data-sort="ach">% vs L3M</button></th>
+                <th class="num"><button class="sort-btn" data-sort="ly" id="thLy">Omzet Nov 2025</button></th>
                 <th class="num"><button class="sort-btn" data-sort="yoy">YoY</button></th>
                 <th class="num"><button class="sort-btn" data-sort="claim">Claim Masuk</button></th>
                 <th class="num"><button class="sort-btn" data-sort="sisa">Sisa Budget</button></th>
@@ -797,7 +800,7 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
               </tr>
             </thead>
             <tbody id="groupTableBody">
-              <tr><td colspan="12" class="empty-state">Memuat data…</td></tr>
+              <tr><td colspan="13" class="empty-state">Memuat data…</td></tr>
             </tbody>
           </table>
         </div>
@@ -806,7 +809,7 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
       <aside class="side-col">
         <div class="card side-card">
           <div class="card-head compact">
-            <div><h2>Distribusi Region</h2><p>Berdasarkan Omzet November 2026</p></div>
+            <div><h2>Distribusi Region</h2><p>Berdasarkan Omzet <span data-period="current-label">November 2026</span></p></div>
           </div>
           <div id="regionBars" class="region-bars"></div>
         </div>
@@ -829,12 +832,12 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
       <div class="card-head">
         <div>
           <h2>Perbandingan Group</h2>
-          <p>Average L3M vs Omzet November 2026 · 10 group teratas</p>
+          <p>Average L3M vs Omzet <span data-period="current-label">November 2026</span> · 10 group teratas</p>
         </div>
         <label class="field field-inline">
           <span class="field-label">Urut berdasarkan</span>
           <select id="chartMetric">
-            <option value="nov">Omzet Nov</option>
+            <option value="nov" id="chartMetricNov">Omzet Nov</option>
             <option value="ach">Pencapaian %</option>
             <option value="l3m">Average L3M</option>
           </select>
@@ -842,7 +845,7 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
       </div>
       <div class="chart-legend">
         <span><i class="swatch swatch-base"></i> Average L3M</span>
-        <span><i class="swatch swatch-nov"></i> Omzet November 2026</span>
+        <span><i class="swatch swatch-nov"></i> Omzet <span data-period="current-label">November 2026</span></span>
       </div>
       <div id="chartRows" class="chart-rows"></div>
     </section>
@@ -862,8 +865,8 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
           <label class="field">
             <span class="field-label">Urutkan</span>
             <select id="skuSort">
-              <option value="nov:desc">Omzet Nov · terbesar</option>
-              <option value="nov:asc">Omzet Nov · terkecil</option>
+              <option value="nov:desc" id="skuSortNovDesc">Omzet Nov · terbesar</option>
+              <option value="nov:asc" id="skuSortNovAsc">Omzet Nov · terkecil</option>
               <option value="sku:asc">SKU Name · A–Z</option>
               <option value="sku:desc">SKU Name · Z–A</option>
             </select>
@@ -877,7 +880,7 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
         <div class="card table-card">
           <div class="card-head">
             <div>
-              <h2>Performa SKU · Omzet November 2026</h2>
+              <h2>Performa SKU · Omzet <span data-period="current-label">November 2026</span></h2>
               <p id="skuTableNote">Berdasarkan sheet “By SKU”.</p>
             </div>
           </div>
@@ -886,7 +889,7 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
               <thead>
                 <tr>
                   <th>SKU Name</th>
-                  <th class="num">Omzet November</th>
+                  <th class="num">Omzet <span data-period="current-month">November</span></th>
                   <th class="num">Kontribusi</th>
                 </tr>
               </thead>
@@ -899,9 +902,9 @@ tr.expanded .chevron { transform: rotate(90deg); color: var(--accent-bright); }
 
         <aside class="card side-card sku-chart-card">
           <div class="card-head compact">
-            <div><h2>Kontribusi per SKU</h2><p id="skuChartNote">Persentase omzet November 2026</p></div>
+            <div><h2>Kontribusi per SKU</h2><p id="skuChartNote">Persentase omzet per SKU</p></div>
           </div>
-          <div class="pie-wrap"><canvas id="skuPie" role="img" aria-label="Pie chart kontribusi omzet November per SKU"></canvas></div>
+          <div class="pie-wrap"><canvas id="skuPie" role="img" aria-label="Pie chart kontribusi omzet bulan berjalan per SKU"></canvas></div>
           <div id="skuLegend" class="pie-legend"></div>
         </aside>
       </div>
@@ -965,6 +968,89 @@ const STATUS_LABEL = {
   bad: "Perlu dorong",
   none: "Tanpa baseline L3M",
 };
+
+const MONTHS_FULL_ID = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+];
+const MONTHS_SHORT_ID = [
+  "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+  "Jul", "Agu", "Sep", "Okt", "Nov", "Des",
+];
+
+/* Periode mengikuti tanggal browser (standalone tanpa server).
+   current = bulan berjalan, last month = bulan sebelumnya,
+   last year = bulan yang sama tahun lalu. */
+function buildPeriod(now = new Date()) {
+  const month = now.getMonth() + 1;
+  const year = now.getFullYear();
+  const info = (value, valueYear) => ({
+    month: value,
+    year: valueYear,
+    name: MONTHS_FULL_ID[value - 1],
+    short: MONTHS_SHORT_ID[value - 1],
+    label: `${MONTHS_FULL_ID[value - 1]} ${valueYear}`,
+    short_label: `${MONTHS_SHORT_ID[value - 1]} ${valueYear}`,
+  });
+  return {
+    current: info(month, year),
+    last_month: info(month === 1 ? 12 : month - 1, month === 1 ? year - 1 : year),
+    last_year: info(month, year - 1),
+  };
+}
+
+function activePeriod(payload) {
+  return (
+    (payload && payload.period) ||
+    (state.data && state.data.period) ||
+    (state.sku && state.sku.period) ||
+    buildPeriod()
+  );
+}
+
+function applyPeriodLabels(payload) {
+  const period = activePeriod(payload);
+  const current = period.current;
+  const lastMonth = period.last_month;
+  const lastYear = period.last_year;
+
+  const texts = {
+    "current-label": current.label,
+    "current-short": current.short_label,
+    "current-month": current.name,
+    "last-month-short": lastMonth.short_label,
+    "last-month-label": lastMonth.label,
+    "last-year-short": lastYear.short_label,
+    "last-year-label": lastYear.label,
+  };
+  document.querySelectorAll("[data-period]").forEach((node) => {
+    const value = texts[node.dataset.period];
+    if (value) node.textContent = value;
+  });
+
+  const byId = {
+    sortNovDesc: `Omzet ${current.short_label} · terbesar`,
+    sortNovAsc: `Omzet ${current.short_label} · terkecil`,
+    sortLmDesc: `Omzet ${lastMonth.short_label} · terbesar`,
+    sortLmAsc: `Omzet ${lastMonth.short_label} · terkecil`,
+    sortLyDesc: `Omzet ${lastYear.short_label} · terbesar`,
+    sortLyAsc: `Omzet ${lastYear.short_label} · terkecil`,
+    chartMetricNov: `Omzet ${current.short}`,
+    skuSortNovDesc: `Omzet ${current.short} · terbesar`,
+    skuSortNovAsc: `Omzet ${current.short} · terkecil`,
+  };
+  Object.entries(byId).forEach(([id, text]) => {
+    const node = $(id);
+    if (node) node.textContent = text;
+  });
+
+  const thNov = $("thNov");
+  const thLm = $("thLm");
+  const thLy = $("thLy");
+  if (thNov) thNov.textContent = `Omzet ${current.short_label}`;
+  if (thLm) thLm.textContent = `Omzet ${lastMonth.short_label}`;
+  if (thLy) thLy.textContent = `Omzet ${lastYear.short_label}`;
+}
 
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 function esc(value) {
@@ -1106,11 +1192,13 @@ function renderKPIs(groups) {
   const ach = achievement(totals.nov, totals.l3m);
   const status = statusOf(ach);
 
+  const current = activePeriod(state.data).current;
   $("kpiNov").textContent = money(totals.nov);
   $("kpiL3m").textContent = money(totals.l3m);
   $("kpiAvg26").textContent = money(totals.avg2026);
   $("kpiAch").textContent = ach === null ? "—" : percentText(ach);
-  $("kpiAchStatus").textContent = `${STATUS_LABEL[status]} · Omzet Nov ÷ Average L3M`;
+  $("kpiAchStatus").textContent =
+    `${STATUS_LABEL[status]} · Omzet ${current.short} ÷ Average L3M`;
 
   const bar = $("kpiAchBar");
   bar.className = `progress-fill ${status}`;
@@ -1119,15 +1207,16 @@ function renderKPIs(groups) {
 
 function renderFilterMeta(groups) {
   const totals = totalsOf(groups);
+  const period = activePeriod(state.data);
   $("filterMeta").innerHTML = `
     <span><b>${groups.length}</b> Customer Group</span>
     <span><b>${totals.count}</b> customer/account</span>
     <span><b>${state.data.promos.length}</b> promo terpetakan</span>
     <span><b>${money(totals.claim)}</b> claim masuk</span>
     <span><b>${money(totals.sisa)}</b> sisa budget</span>
-    <span><b>${money(totals.lm)}</b> Okt 2026</span>
+    <span><b>${money(totals.lm)}</b> ${esc(period.last_month.short_label)}</span>
     <span><b>${changeText(changeValue(totals.nov, totals.lm))}</b> vs LM</span>
-    <span><b>${money(totals.ly)}</b> Nov 2025</span>
+    <span><b>${money(totals.ly)}</b> ${esc(period.last_year.short_label)}</span>
     <span><b>${changeText(changeValue(totals.nov, totals.ly))}</b> YoY</span>
     <span>Filter: <b>${state.region === "ALL" ? "Semua Region" : esc(state.region)}</b></span>`;
 }
@@ -1185,8 +1274,9 @@ function detailRow(group) {
       : "";
 
   const view = state.detailViews[group.group] || "customer";
+  const period = activePeriod(state.data);
 
-  return `<tr class="detail-row" data-group="${esc(group.group)}"><td colspan="12">
+  return `<tr class="detail-row" data-group="${esc(group.group)}"><td colspan="13">
     <div class="detail-panel">
       <div class="detail-tabs">
         <button class="detail-tab ${view === "customer" ? "active" : ""}" data-view="customer" type="button">Customer / Account (${group.customers.length})</button>
@@ -1194,7 +1284,7 @@ function detailRow(group) {
       </div>
       <div class="detail-view ${view === "customer" ? "" : "hidden"}" data-view="customer">
         <table class="detail-table">
-          <thead><tr><th>Customer Name</th><th>Region</th><th class="num">Omzet Nov 2026</th><th class="num">Omzet Okt 2026</th><th class="num">Avg 2026</th><th class="num">Avg 2025</th><th class="num">Avg L3M</th><th class="num">% vs LM</th></tr></thead>
+          <thead><tr><th>Customer Name</th><th>Region</th><th class="num">Omzet ${esc(period.current.short_label)}</th><th class="num">Omzet ${esc(period.last_month.short_label)}</th><th class="num">Avg 2026</th><th class="num">Avg 2025</th><th class="num">Avg L3M</th><th class="num">% vs LM</th></tr></thead>
           <tbody>${customers}</tbody>
         </table>
         ${multiRegionNote}
@@ -1209,7 +1299,7 @@ function detailRow(group) {
 function renderTable(groups) {
   const body = $("groupTableBody");
   if (!groups.length) {
-    body.innerHTML = '<tr><td colspan="12" class="empty-state">Tidak ada Customer Group yang sesuai filter.</td></tr>';
+    body.innerHTML = '<tr><td colspan="13" class="empty-state">Tidak ada Customer Group yang sesuai filter.</td></tr>';
     updateSortButtons();
     return;
   }
@@ -1234,6 +1324,7 @@ function renderTable(groups) {
         <td class="num">${changeCell(group.vslm)}</td>
         <td class="num">${money(group.avg2026)}</td>
         <td class="num">${money(group.l3m)}</td>
+        <td class="num"><span class="badge ${group.status}">${percentText(group.ach)}</span></td>
         <td class="num">${group.ly ? money(group.ly.nov) : '<span class="budget-none">—</span>'}</td>
         <td class="num">${changeCell(group.yoy)}</td>
         <td class="num">${budgetCell(group.budget?.claim)}</td>
@@ -1451,10 +1542,11 @@ function renderSkuPie(items) {
   context.arc(centerX, centerY, inner, 0, Math.PI * 2);
   context.stroke();
 
+  const current = activePeriod(state.sku || state.data).current;
   context.textAlign = "center";
   context.fillStyle = "#eaf1ff";
   context.font = '650 10px Inter, system-ui, sans-serif';
-  context.fillText("TOTAL OMZET NOV", centerX, centerY - 12);
+  context.fillText(`TOTAL OMZET ${current.short.toUpperCase()}`, centerX, centerY - 12);
   context.font = '750 17px Inter, system-ui, sans-serif';
   context.fillText(compactMoney(total), centerX, centerY + 13);
   context.fillStyle = "#9bb8ec";
@@ -1482,12 +1574,13 @@ function renderSku() {
     ? "Semua Customer Group"
     : state.skuGroup;
 
+  const current = activePeriod(state.sku || state.data).current;
   $("skuMeta").innerHTML = `
     <span><b>${items.length}</b> SKU</span>
-    <span><b>${money(total)}</b> omzet November</span>
+    <span><b>${money(total)}</b> omzet ${esc(current.name)}</span>
     <span>Filter: <b>${esc(groupLabel)}</b></span>`;
   $("skuTableNote").textContent = `${groupLabel} · ${items.length} SKU dari sheet “By SKU”`;
-  $("skuChartNote").textContent = `Kontribusi omzet November · ${groupLabel}`;
+  $("skuChartNote").textContent = `Kontribusi omzet ${current.name} · ${groupLabel}`;
   renderSkuTable(items, total);
   renderSkuPie(items);
 }
@@ -1507,6 +1600,7 @@ function setPage(page) {
 
 function renderAll() {
   if (!state.data) return;
+  applyPeriodLabels(state.data);
   const groups = currentGroups();
   renderKPIs(groups);
   renderFilterMeta(groups);
@@ -1712,7 +1806,7 @@ function buildMonthCodes(table, month, sheetLabel) {
   return codes;
 }
 
-function buildLastYearAverage(table) {
+function buildLastYearAverage(table, throughMonth) {
   const headerRow = table.rows && table.rows[0] && table.rows[0].c ? table.rows[0].c : [];
   const header = headerRow.map((cell) => String(cellValue(cell)).trim());
   const find = (name) => header.findIndex((value) => normalizeText(value) === normalizeText(name));
@@ -1720,7 +1814,7 @@ function buildLastYearAverage(table) {
   const iGroup = find("Customer Group");
   const monthIndexes = {};
   header.forEach((value, index) => {
-    if (/^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= 10) {
+    if (/^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= throughMonth) {
       monthIndexes[Number(value)] = index;
     }
   });
@@ -1745,26 +1839,36 @@ function buildLastYearAverage(table) {
 
   const averages = {};
   Object.keys(totals).forEach((key) => {
-    averages[key] = Math.round((totals[key] / 10) * 100) / 100;
+    averages[key] = Math.round((totals[key] / throughMonth) * 100) / 100;
   });
   return averages;
 }
 
-function buildLastMonth(table) {
+function buildLastMonth(table, month) {
   return {
-    groups: buildMonthValues(table, 10, "omzet", "Sheet2"),
-    codes: buildMonthCodes(table, 10, "Sheet2"),
+    groups: buildMonthValues(table, month, "omzet", "Sheet2"),
+    codes: buildMonthCodes(table, month, "Sheet2"),
   };
 }
 
-function buildLastYear(table) {
+function buildLastYear(table, month, throughMonth) {
   return {
-    groups: buildMonthValues(table, 11, "nov", "Data 2025"),
-    avgCodes: buildLastYearAverage(table),
+    groups: buildMonthValues(table, month, "nov", "Data 2025"),
+    avgCodes: buildLastYearAverage(table, throughMonth),
   };
 }
 
-function buildPayload(mt, promo, date, budget, lastMonth, lastYear) {
+/* Kolom omzet bulan berjalan = kolom pertama berlabel "Omzet ..."
+   (Monitoring MT: H, By SKU: E). Fallback ke indeks tetap bila header kosong. */
+function currentOmzetIndex(labels, fallback) {
+  const index = labels.findIndex((label) =>
+    String(label || "").trim().toLowerCase().startsWith("omzet")
+  );
+  return index >= 0 ? index : fallback;
+}
+
+function buildPayload(mt, promo, date, budget, lastMonth, lastYear, period) {
+  const currentPeriod = period || buildPeriod();
   const labels = mt.cols.map((col) => String(col.label || "").trim().toLowerCase());
   const at = (name) => labels.indexOf(name.toLowerCase());
   const iCode = at("Customer Code");
@@ -1773,9 +1877,13 @@ function buildPayload(mt, promo, date, budget, lastMonth, lastYear) {
   const iRegion = at("REGION");
   const iAvg = at("Average 2026");
   const iL3m = at("Average L3M");
-  const iNov = at("Omzet November 2026");
+  const iNov = currentOmzetIndex(labels, 7);
 
-  if ([iCode, iGroup, iCustomer, iRegion, iAvg, iL3m, iNov].some((i) => i < 0)) {
+  if (
+    [iCode, iGroup, iCustomer, iRegion, iAvg, iL3m].some((i) => i < 0) ||
+    iNov < 0 ||
+    iNov >= mt.cols.length
+  ) {
     throw new Error("Header sheet Monitoring MT berubah, cek kembali kolomnya");
   }
 
@@ -1886,13 +1994,18 @@ function buildPayload(mt, promo, date, budget, lastMonth, lastYear) {
     return a.localeCompare(b);
   });
 
-  const lastMonthMaps = buildLastMonth(lastMonth);
-  const lastYearMaps = buildLastYear(lastYear);
+  const lastMonthMaps = buildLastMonth(lastMonth, currentPeriod.last_month.month);
+  const lastYearMaps = buildLastYear(
+    lastYear,
+    currentPeriod.last_year.month,
+    currentPeriod.last_month.month
+  );
 
   return {
     ok: true,
     fetched_at: new Date().toISOString(),
     source_date: sourceDate,
+    period: currentPeriod,
     regions,
     rows,
     promos,
@@ -1912,14 +2025,15 @@ function buildPayload(mt, promo, date, budget, lastMonth, lastYear) {
   };
 }
 
-function buildSkuPayload(sku) {
+function buildSkuPayload(sku, period) {
+  const currentPeriod = period || buildPeriod();
   const labels = sku.cols.map((col) => String(col.label || "").trim().toLowerCase());
   const at = (name) => labels.indexOf(name.toLowerCase());
   const iCode = at("Customer Code");
   const iGroup = at("Customer Group");
   const iSku = at("SKU Name");
-  const iNov = at("Omzet November 2026");
-  if ([iCode, iGroup, iSku, iNov].some((i) => i < 0)) {
+  const iNov = currentOmzetIndex(labels, 4);
+  if ([iCode, iGroup, iSku].some((i) => i < 0) || iNov < 0 || iNov >= sku.cols.length) {
     throw new Error("Header sheet By SKU berubah, cek kembali kolomnya");
   }
 
@@ -1952,6 +2066,7 @@ function buildSkuPayload(sku) {
   return {
     ok: true,
     fetched_at: new Date().toISOString(),
+    period: currentPeriod,
     groups,
     skus,
     rows,
@@ -1976,16 +2091,18 @@ async function loadData(force = false) {
 
   try {
     if (force) Object.keys(gvizCache).forEach((key) => delete gvizCache[key]);
+    const period = buildPeriod();
     const mt = await cachedGViz("mt", "Monitoring MT", "A3:H", 0);
     const promo = await cachedGViz("promo", "Promo", "A1:C", 5 * 60 * 1000);
     const date = await cachedGViz("date", "Monitoring MT", "B1:C1", 60 * 60 * 1000);
     const budget = await cachedGViz("budget", "Budget", "B:AD", 5 * 60 * 1000);
-    const lastMonth = await cachedGViz("lm", "Sheet2", "B2:O", 5 * 60 * 1000);
+    const lastMonth = await cachedGViz("lm", "Sheet2", "B2:AZ", 5 * 60 * 1000);
     const lastYear = await cachedGViz("ly", "Data 2025", "A:O", 5 * 60 * 1000);
-    const payload = buildPayload(mt, promo, date, budget, lastMonth, lastYear);
+    const payload = buildPayload(mt, promo, date, budget, lastMonth, lastYear, period);
 
     state.data = payload;
     if (force) state.expanded.clear();
+    applyPeriodLabels(payload);
 
     const regionSelect = $("regionFilter");
     regionSelect.innerHTML =
@@ -2007,7 +2124,7 @@ async function loadData(force = false) {
       "error"
     );
     if (!state.data) {
-      $("groupTableBody").innerHTML = '<tr><td colspan="12" class="empty-state">Data belum tersedia.</td></tr>';
+      $("groupTableBody").innerHTML = '<tr><td colspan="13" class="empty-state">Data belum tersedia.</td></tr>';
     }
   } finally {
     state.loading = false;
@@ -2022,8 +2139,9 @@ async function loadSkuData(force = false) {
   try {
     if (force) delete gvizCache["sku"];
     const sku = await cachedGViz("sku", "By SKU", "B:E", 0);
-    const payload = buildSkuPayload(sku);
+    const payload = buildSkuPayload(sku, buildPeriod());
     state.sku = payload;
+    applyPeriodLabels(payload);
 
     const select = $("skuGroupFilter");
     select.innerHTML =
@@ -2171,6 +2289,7 @@ function bindEvents() {
 }
 
 bindEvents();
+applyPeriodLabels();
 loadData();
 loadSkuData();
 // Live update: ambil data terbaru tiap 30 detik (server cache maks. 15 detik).
